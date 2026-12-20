@@ -1,0 +1,10 @@
+{
+  "name": "trheat-rooms",
+  "version": "1.0.0",
+  "description": "Комнаты для игры вместе: пересылает сообщения между игроками, сюжет и сохранение живут у хозяина",
+  "private": true,
+  "main": "server.cjs",
+  "scripts": { "start": "node server.cjs", "test": "node test.cjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}
