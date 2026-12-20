@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trheat JS</title>
+  <meta name="description" content="Первомайск, авария на станции. Сюжетная игра от первого лица, одному или вчетвером.">
+  <script type="module" crossorigin src="./assets/index-BR7nO8IF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-YVLRlapR.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="dot"></div>
+  <div id="prompt" role="status"></div>
+  <div id="fps" hidden></div>
+  <div id="hud">
+    <div id="quest" hidden><small>Задание</small><strong id="quest-title"></strong><span id="quest-step"></span></div>
+    <div id="mark" hidden><i></i><span id="mark-text"></span></div>
+    <div id="crew"></div>
+    <div id="rad" hidden><b id="rad-v">0</b><span>Р/ч</span></div>
+    <div id="speed" hidden><b id="speed-v">0</b><span>км/ч</span></div>
+    <time id="clock">8:00</time>
+    <div id="bars">
+      <div class="bar" id="hp" role="meter" aria-label="Здоровье" aria-valuemin="0" aria-valuemax="100"><span>Здоровье</span><i></i></div>
+      <div class="bar" id="eat" role="meter" aria-label="Еда" aria-valuemin="0" aria-valuemax="100"><span>Еда</span><i></i></div>
+      <div class="bar" id="wet" role="meter" aria-label="Вода" aria-valuemin="0" aria-valuemax="100"><span>Вода</span><i></i></div>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="chapter"><strong id="chapter-title"></strong><span id="chapter-text"></span></div>
+    <p id="sub" aria-live="polite"></p>
+  </div>
+  <div id="chatbox"><div id="chatlog" aria-live="polite"></div><input id="chat" type="text" maxlength="160" autocomplete="off" aria-label="Сообщение товарищам" hidden></div>
+  <div id="hurt"></div>
+  <section id="bag" aria-label="Рюкзак" hidden>
+    <div class="pack">
+      <h2>Рюкзак</h2>
+      <div id="slots"></div>
+      <div id="item"><strong id="item-name"></strong><p id="item-about"></p><em id="item-use"></em></div>
+      <p class="keys">Tab: закрыть</p>
+    </div>
+  </section>
+  <div id="fade"></div>
+  <div id="loading" role="status" hidden><b>ЗАГРУЗКА</b><span id="loading-map"></span></div>
+  <div id="phone" hidden><h1>Нужен компьютер</h1><p>Игра управляется клавиатурой и мышью. Откройте эту ссылку на компьютере.</p></div>
+  <main id="menu">
+    <header>
+      <h1>Панелька</h1>
+      <p>Первомайск, конец апреля, восемь утра.<br>Улица Строителей, 17, квартира 53.</p>
+      <div class="track"><div id="bar"></div></div>
+      <p id="error" role="alert"></p>
+    </header>
+    <div class="actions">
+      <button id="play" disabled>Начать</button>
+      <button id="again" class="quiet" hidden>Новая игра</button>
+      <button id="quit" class="quiet" hidden>Выйти</button>
+    </div>
+    <section id="party" aria-label="Игра вместе">
+      <h2>Играть вместе</h2>
+      <div id="party-out">
+        <p class="hint">До четырёх братьев в одной квартире. Прохождение и сохранение - у того, кто создал игру.</p>
+        <button id="party-host" type="button">Создать игру</button>
+        <label>Код друга <span class="key"><input id="party-code" type="text" maxlength="4" placeholder="K7F2" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="party-join" type="button">Войти</button></span></label>
+        <details id="lan" hidden>
+          <summary>Без интернета, по локальной сети</summary>
+          <button id="lan-host" type="button">Создать в локальной сети</button>
+          <div id="party-found"></div>
+          <label>Адрес <span class="key"><input id="party-address" type="text" placeholder="192.168.0.5" autocomplete="off" spellcheck="false"><button id="lan-join" type="button">Войти</button></span></label>
+        </details>
+      </div>
+      <div id="party-in" hidden>
+        <p id="party-where"></p>
+        <button id="party-copy" class="quiet" type="button" hidden>Скопировать приглашение</button>
+        <ul id="party-list"></ul>
+        <button id="party-leave" class="quiet" type="button">Выйти из общей игры</button>
+      </div>
+      <p id="party-state" role="status"></p>
+    </section>
+    <section class="settings" aria-label="Настройки">
+      <label>Разрешение
+        <select id="scale">
+          <option value="auto">Авто</option><option value="1">100%</option><option value="0.8">80%</option><option value="0.6">60%</option>
+        </select>
+      </label>
+      <label>Сглаживание
+        <select id="smooth">
+          <option value="fast">Быстрое</option><option value="sharp">Чёткое, медленнее</option>
+        </select>
+      </label>
+      <label>Переходы
+        <select id="maps" aria-describedby="maps-state">
+          <option value="load">С загрузкой карт</option><option value="ready">Без загрузок</option>
+        </select>
+      </label>
+      <p id="maps-state" role="status"></p>
+      <label>Метка цели
+        <select id="mark-on">
+          <option value="on">Показывать</option><option value="off">Скрыть</option>
+        </select>
+      </label>
+      <label>Мышь <input id="sens" type="range" min="0.3" max="2.5" step="0.1"></label>
+      <label>Громкость <input id="volume" type="range" min="0" max="1" step="0.05"></label>
+      <div id="key-row">
+        <label>ElevenLabs <span class="key"><input id="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-state"><button id="key-save" type="button">Сохранить</button></span></label>
+        <p id="key-state" role="status"></p>
+      </div>
+    </section>
+    <dl>
+      <dt>W A S D</dt><dd>идти</dd>
+      <dt>Shift</dt><dd>бежать</dd>
+      <dt>Пробел</dt><dd>прыжок</dd>
+      <dt>E</dt><dd>взять, открыть, сесть</dd>
+      <dt>Tab</dt><dd>рюкзак</dd>
+      <dt>F</dt><dd>фонарик, фары</dd>
+      <dt>M</dt><dd>метка цели</dd>
+      <dt>T</dt><dd>написать товарищам</dd>
+      <dt>F11 / F3</dt><dd>полный экран / FPS</dd>
+      <dt>Esc</dt><dd>пауза</dd>
+      <dt>Голоса</dt><dd>elevenlabs.io</dd>
+    </dl>
+  </main>
+</body>
+</html>
