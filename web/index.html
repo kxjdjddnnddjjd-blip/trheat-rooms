@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trheat JS</title>
   <meta name="description" content="Первомайск, авария на станции. Сюжетная игра от первого лица, одному или вчетвером.">
-  <script type="module" crossorigin src="./assets/index-BR7nO8IF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-YVLRlapR.css">
+  <script type="module" crossorigin src="./assets/index-BAWWsj13.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DlEYbFhu.css">
 </head>
 <body>
   <canvas id="view"></canvas>
   <div id="dot"></div>
   <div id="prompt" role="status"></div>
   <div id="fps" hidden></div>
+  <div id="slit" hidden></div>
+  <div id="peep" hidden></div>
   <div id="hud">
     <div id="quest" hidden><small>Задание</small><strong id="quest-title"></strong><span id="quest-step"></span></div>
     <div id="mark" hidden><i></i><span id="mark-text"></span></div>
@@ -40,6 +42,16 @@
     </div>
   </section>
   <div id="fade"></div>
+  <div id="air" hidden><span>Воздух</span><i id="air-v"></i></div>
+  <div id="vote" hidden><h2>Кто останется в подъезде</h2><ol id="vote-list"></ol><p id="vote-state"></p></div>
+  <div id="ten-role" hidden><strong id="role-title"></strong><span id="role-text"></span></div>
+  <section id="ten-card" aria-label="Предупреждение" hidden>
+    <h2>Дальше страшно. 18+</h2>
+    <p>Темнота, давящие сцены и несколько громких испугов. Лучше в наушниках и не на ночь. Выйти можно в любую минуту: Esc.</p>
+    <p>Если вспышки света вам вредны, выключите их.</p>
+    <p class="do"><b>F</b> Без вспышек: <span id="ten-flash">выключено</span></p>
+    <p class="do"><b>E</b> Начать</p>
+  </section>
   <div id="loading" role="status" hidden><b>ЗАГРУЗКА</b><span id="loading-map"></span></div>
   <div id="phone" hidden><h1>Нужен компьютер</h1><p>Игра управляется клавиатурой и мышью. Откройте эту ссылку на компьютере.</p></div>
   <main id="menu">
@@ -54,6 +66,11 @@
       <button id="again" class="quiet" hidden>Новая игра</button>
       <button id="quit" class="quiet" hidden>Выйти</button>
     </div>
+    <details id="seasons">
+      <summary>Начать с другого сезона</summary>
+      <p class="hint" id="seasons-hint">Текущее прохождение начнётся с выбранного места.</p>
+      <div id="seasons-list"></div>
+    </details>
     <section id="party" aria-label="Игра вместе">
       <h2>Играть вместе</h2>
       <div id="party-out">
@@ -97,6 +114,11 @@
           <option value="on">Показывать</option><option value="off">Скрыть</option>
         </select>
       </label>
+      <label>Вспышки света
+        <select id="flash">
+          <option value="on">Обычные</option><option value="off">Без вспышек</option>
+        </select>
+      </label>
       <label>Мышь <input id="sens" type="range" min="0.3" max="2.5" step="0.1"></label>
       <label>Громкость <input id="volume" type="range" min="0" max="1" step="0.05"></label>
       <div id="key-row">
@@ -111,6 +133,9 @@
       <dt>E</dt><dd>взять, открыть, сесть</dd>
       <dt>Tab</dt><dd>рюкзак</dd>
       <dt>F</dt><dd>фонарик, фары</dd>
+      <dt>R</dt><dd>шкаф, ящик, капот, двери машины</dd>
+      <dt>V</dt><dd>дворники</dd>
+      <dt>Z / X / C</dt><dd>поворотники, аварийка</dd>
       <dt>M</dt><dd>метка цели</dd>
       <dt>T</dt><dd>написать товарищам</dd>
       <dt>F11 / F3</dt><dd>полный экран / FPS</dd>

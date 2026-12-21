@@ -7,7 +7,7 @@ const path = require('node:path');
 const { randomBytes, randomInt } = require('node:crypto');
 const { WebSocketServer } = require('ws');
 
-const PROTO = 2, SEATS = 4, ROOMS = 200, LIMIT = 128 * 1024;
+const PROTO = 3, SEATS = 4, ROOMS = 200, LIMIT = 128 * 1024;
 /** Сколько комната ждёт пропавшего хозяина. */
 const WAIT = Number(process.env.WAIT ?? 120_000);
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // без похожих O0, I1, L
